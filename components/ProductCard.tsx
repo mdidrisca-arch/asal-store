@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
 import { money } from "@/lib/site";
+import { origins } from "@/lib/products";
 import { useStore } from "./StoreProvider";
 import { HeartIcon } from "./Icons";
 
@@ -31,6 +32,9 @@ export default function ProductCard({ p }: { p: Product }) {
             {!soldOut && p.isNew && <span className="rounded-full bg-ink text-white px-2.5 py-1 text-xs font-medium">New</span>}
           </div>
         </div>
+        {p.origin && (
+          <p className="eyebrow mt-3 -mb-1.5 text-[11px]">{origins.find((o) => o.name === p.origin)?.label}</p>
+        )}
         <div className="mt-3 flex items-start justify-between gap-3">
           <h3 className="font-medium leading-snug">{p.name}</h3>
           <p className="shrink-0 text-right">

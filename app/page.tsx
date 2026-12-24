@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories, heroImage, products, storyImage } from "@/lib/products";
+import { categories, heroImage, origins, products, storyImage } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 import Newsletter from "@/components/Newsletter";
 import { LeafIcon, LockIcon, ReturnIcon, TruckIcon } from "@/components/Icons";
@@ -8,7 +8,8 @@ import { money, site } from "@/lib/site";
 
 export default function Home() {
   const best = products.filter((p) => p.bestseller).slice(0, 4);
-  const fresh = products.filter((p) => p.isNew).slice(0, 4);
+  const fresh = products.filter((p) => p.isNew && p.category !== "heritage").slice(0, 4);
+  const heritage = products.filter((p) => p.category === "heritage").slice(0, 4);
 
   return (
     <>
@@ -53,10 +54,10 @@ export default function Home() {
             <h2 className="text-3xl sm:text-4xl font-medium">Find your fit</h2>
           </div>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
           {categories.map((c) => (
             <Link key={c.slug} href={`/shop?category=${c.slug}`} className="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand">
-              <Image src={c.image} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
+              <Image src={c.image} alt="" fill sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent" />
               <div className="absolute bottom-0 p-5 text-white">
                 <h3 className="text-2xl font-medium">{c.name}</h3>
@@ -78,6 +79,30 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10">
           {best.map((p) => <ProductCard key={p.id} p={p} />)}
+        </div>
+      </section>
+
+      {/* Heritage */}
+      <section className="mt-24 bg-ink text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-tan mb-3">The Heritage Collection</p>
+              <h2 className="text-3xl sm:text-5xl font-medium mb-4 leading-tight">Where we come from, made to last.</h2>
+              <p className="text-white/75 text-lg leading-relaxed">Traditional dress from Myanmar, Pakistan, Bangladesh, the Arab world and India, cut with the same care as everything we make.</p>
+            </div>
+            <Link href="/shop?category=heritage" className="btn btn-light shrink-0">Shop Heritage</Link>
+          </div>
+          <div className="flex flex-wrap gap-2 mb-10">
+            {origins.map((o) => (
+              <Link key={o.name} href={`/shop?category=heritage&origin=${o.name}`} className="rounded-full border border-white/30 px-4 py-2 text-sm hover:bg-white hover:text-ink transition-colors">
+                {o.label}
+              </Link>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10 [&_h3]:text-white [&_p]:text-white/85 [&_.eyebrow]:text-tan">
+            {heritage.map((p) => <ProductCard key={p.id} p={p} />)}
+          </div>
         </div>
       </section>
 

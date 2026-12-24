@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { categories, products } from "@/lib/products";
+import { categories, origins, products } from "@/lib/products";
 import ProductCard from "./ProductCard";
 import { CloseIcon } from "./Icons";
 
@@ -36,6 +36,7 @@ export default function ShopClient() {
   const price = sp.get("price") || "";
   const sale = sp.get("sale") === "1";
   const inStock = sp.get("stock") === "1";
+  const origin = sp.get("origin") || "";
 
   function set(key: string, value: string) {
     const next = new URLSearchParams(sp.toString());
@@ -51,6 +52,7 @@ export default function ShopClient() {
       const t = q.toLowerCase();
       r = r.filter((p) => `${p.name} ${p.description} ${p.category} ${p.colors.map((c) => c.name).join(" ")}`.toLowerCase().includes(t));
     }
+    if (origin) r = r.filter((p) => p.origin === origin);
     if (size) r = r.filter((p) => p.sizes.includes(size));
     if (color) r = r.filter((p) => p.colors.some((c) => c.name === color));
     if (price) {
@@ -64,12 +66,14 @@ export default function ShopClient() {
     if (sort === "new") r.sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew));
     if (sort === "popular") r.sort((a, b) => Number(!!b.bestseller) - Number(!!a.bestseller));
     return r;
-  }, [category, q, size, color, price, sale, inStock, sort]);
+  }, [category, q, origin, size, color, price, sale, inStock, sort]);
 
-  const title = q ? `Results for “${q}”` : categories.find((c) => c.slug === category)?.name ?? (sale ? "Sale" : "Shop all");
+  const originLabel = origins.find((o) => o.name === origin)?.label;
+  const title = q ? `Results for “${q}”` : originLabel ? `${originLabel} heritage` : categories.find((c) => c.slug === category)?.name ?? (sale ? "Sale" : "Shop all");
   const active = [
     category && { k: "category", label: categories.find((c) => c.slug === category)?.name },
     q && { k: "q", label: `“${q}”` },
+    origin && { k: "origin", label: origins.find((o) => o.name === origin)?.label },
     size && { k: "size", label: `Size ${size}` },
     color && { k: "color", label: color },
     price && { k: "price", label: prices.find((p) => p.v === price)?.label },
@@ -85,6 +89,16 @@ export default function ShopClient() {
           {[{ slug: "", name: "All" }, ...categories].map((c) => (
             <button key={c.slug} onClick={() => set("category", c.slug)} aria-pressed={category === c.slug} className={`text-left py-1.5 ${category === c.slug ? "font-semibold" : "text-muted hover:text-ink"}`}>
               {c.name}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend className="font-medium mb-3">Heritage origin</legend>
+        <div className="flex flex-col gap-1">
+          {origins.map((o) => (
+            <button key={o.name} onClick={() => set("origin", origin === o.name ? "" : o.name)} aria-pressed={origin === o.name} className={`text-left py-1.5 ${origin === o.name ? "font-semibold" : "text-muted hover:text-ink"}`}>
+              {o.label}
             </button>
           ))}
         </div>

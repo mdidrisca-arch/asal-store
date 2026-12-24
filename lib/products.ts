@@ -6,7 +6,9 @@
 // (put files in /public/products and use "/products/name.jpg").
 // ─────────────────────────────────────────────────────────────
 
-export type Category = "women" | "men" | "outerwear" | "essentials";
+export type Category = "women" | "men" | "outerwear" | "essentials" | "heritage";
+
+export type Origin = "Myanmar" | "Pakistan" | "Bangladesh" | "Arabia" | "India";
 
 export type Product = {
   id: string;
@@ -20,6 +22,7 @@ export type Product = {
   sizes: string[];
   stock: number; // units left; 0 = sold out
   isNew?: boolean;
+  origin?: Origin; // for the Heritage collection
   bestseller?: boolean;
   description: string;
   details: string[];
@@ -27,12 +30,23 @@ export type Product = {
 
 const u = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=75`;
+const px = (id: string) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1000`;
 
 export const categories: { slug: Category; name: string; blurb: string; image: string }[] = [
   { slug: "women", name: "Women", blurb: "Soft tailoring, easy layers", image: u("photo-1543270122-2b8544b8a4de") },
   { slug: "men", name: "Men", blurb: "Clean basics, relaxed fits", image: u("photo-1622131527801-78b144aa7f2c") },
   { slug: "outerwear", name: "Outerwear", blurb: "Coats for Canadian seasons", image: u("photo-1604882767135-b41fac508fff") },
   { slug: "essentials", name: "Essentials", blurb: "The everyday pieces", image: u("photo-1546314065-565eec68f489") },
+  { slug: "heritage", name: "Heritage", blurb: "Traditional dress, made to last", image: u("photo-1760083545495-b297b1690672") },
+];
+
+export const origins: { name: Origin; label: string }[] = [
+  { name: "Myanmar", label: "Burmese" },
+  { name: "Pakistan", label: "Pakistani" },
+  { name: "Bangladesh", label: "Bangladeshi" },
+  { name: "Arabia", label: "Arabic" },
+  { name: "India", label: "Indian" },
 ];
 
 export const products: Product[] = [
@@ -175,6 +189,125 @@ export const products: Product[] = [
     isNew: true,
     description: "A hip-length car coat in a dense wool blend, with a cream shearling-look collar for colder days.",
     details: ["70% wool blend", "Regular fit", "Quilted lining", "Dry clean only"],
+  },
+  // ── Heritage collection ─────────────────────────────────────
+  {
+    id: "asal-011",
+    slug: "silk-htamein-set",
+    name: "Silk Htamein Set",
+    category: "heritage",
+    origin: "Myanmar",
+    price: 14900,
+    images: [px("36619983")],
+    colors: [{ name: "Ivory Gold", hex: "#E9DFC7" }, { name: "Rose", hex: "#C98B86" }],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    stock: 8,
+    isNew: true,
+    description: "A Burmese htamein wrap skirt in woven silk, paired with a fitted eingyi blouse. Made for weddings, Thingyan and every celebration in between.",
+    details: ["Woven silk blend", "Wrap skirt with matching blouse", "Hand-finished hem", "Dry clean only"],
+  },
+  {
+    id: "asal-012",
+    slug: "velvet-shalwar-kameez",
+    name: "Embroidered Velvet Shalwar Kameez",
+    category: "heritage",
+    origin: "Pakistan",
+    price: 16900,
+    images: [u("photo-1756483510820-4b9302a27556")],
+    colors: [{ name: "Royal Blue", hex: "#2E3F7F" }, { name: "Emerald", hex: "#2F5D50" }],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    stock: 10,
+    isNew: true,
+    description: "A rich velvet kameez with hand-embroidered neckline and sleeves, worn with a straight shalwar and a sheer dupatta. Made for Eid, mehndi and winter weddings.",
+    details: ["Velvet kameez, cotton shalwar", "Hand embroidery", "Includes dupatta", "Dry clean only"],
+  },
+  {
+    id: "asal-013",
+    slug: "classic-panjabi",
+    name: "Classic Cotton Panjabi",
+    category: "heritage",
+    origin: "Bangladesh",
+    price: 7900,
+    images: [u("photo-1785613590026-6beec884b0a3")],
+    colors: [{ name: "White", hex: "#F7F5F0" }, { name: "Sand", hex: "#CDBFA6" }, { name: "Navy", hex: "#22304A" }],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    stock: 30,
+    bestseller: true,
+    description: "The panjabi every Bangladeshi wardrobe needs: soft cotton, a clean band collar and a relaxed length. Right for Eid, Pohela Boishakh and Friday prayers.",
+    details: ["Breathable cotton", "Band collar, side pockets", "Relaxed fit", "Machine wash cold"],
+  },
+  {
+    id: "asal-014",
+    slug: "handloom-cotton-saree",
+    name: "Handloom Cotton Saree",
+    category: "heritage",
+    origin: "Bangladesh",
+    price: 12900,
+    images: [u("photo-1584637914254-3daed3906dfa")],
+    colors: [{ name: "Blue & Red", hex: "#3B5BA5" }, { name: "Red & Gold", hex: "#A3412A" }],
+    sizes: ["One size"],
+    stock: 12,
+    description: "A six-yard handloom cotton saree with a woven contrast border, inspired by the weaving traditions of Sonargaon. Comes with an unstitched blouse piece.",
+    details: ["Handloom cotton", "6 yards with blouse piece", "Woven border", "Gentle hand wash"],
+  },
+  {
+    id: "asal-015",
+    slug: "embroidered-beige-abaya",
+    name: "Embroidered Beige Abaya",
+    category: "heritage",
+    origin: "Arabia",
+    price: 15900,
+    images: [u("photo-1760083545495-b297b1690672")],
+    colors: [{ name: "Beige", hex: "#D8C8AE" }, { name: "Black", hex: "#141414" }],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    stock: 15,
+    isNew: true,
+    bestseller: true,
+    description: "A flowing open-front abaya in soft crepe, finished with tonal embroidery at the sleeves. Elegant for every day, special enough for Eid.",
+    details: ["Soft crepe", "Open front with tie", "Tonal embroidery", "Hand wash cold"],
+  },
+  {
+    id: "asal-016",
+    slug: "classic-white-thobe",
+    name: "Classic White Thobe",
+    category: "heritage",
+    origin: "Arabia",
+    price: 9900,
+    images: [u("photo-1616147147027-60d49d3582c4")],
+    colors: [{ name: "White", hex: "#F7F5F0" }, { name: "Stone", hex: "#BDB6AA" }],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    stock: 25,
+    description: "A crisp, full-length thobe with a classic collar and concealed placket, cut from a cool, easy-care cotton blend.",
+    details: ["Cotton-poly blend", "Concealed button placket", "Side pockets", "Machine wash cold"],
+  },
+  {
+    id: "asal-017",
+    slug: "peach-lehenga-floral-jacket",
+    name: "Peach Lehenga with Floral Jacket",
+    category: "heritage",
+    origin: "India",
+    price: 24900,
+    images: [u("photo-1756483510831-34a18c266b93")],
+    colors: [{ name: "Peach", hex: "#E8B9A0" }],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    stock: 5,
+    isNew: true,
+    description: "A flared peach lehenga with a matching blouse and a floral-print jacket layered on top. Made for sangeet nights and wedding season.",
+    details: ["Georgette lehenga with lining", "Blouse and floral jacket included", "Adjustable waist tie", "Dry clean only"],
+  },
+  {
+    id: "asal-018",
+    slug: "red-cotton-kurta-set",
+    name: "Red Cotton Kurta Set",
+    category: "heritage",
+    origin: "India",
+    price: 8900,
+    images: [u("photo-1759840278381-bf7d5e332050")],
+    colors: [{ name: "Red", hex: "#A3412A" }, { name: "Mustard", hex: "#C9A23B" }],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    stock: 20,
+    description: "An easy straight-cut cotton kurta with matching pants and a floral printed dupatta. Light enough for summer, festive enough for Diwali.",
+    details: ["Pure cotton", "Kurta, pants and dupatta", "Straight fit", "Machine wash cold"],
   },
 ];
 
