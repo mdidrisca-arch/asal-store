@@ -244,7 +244,7 @@ export const products: Product[] = [
     origin: "Bangladesh",
     price: 12900,
     images: [u("photo-1584637914254-3daed3906dfa")],
-    colors: [{ name: "Blue & Red", hex: "#3B5BA5" }, { name: "Red & Gold", hex: "#A3412A" }],
+    colors: [{ name: "Pink & Green", hex: "#D6457A" }, { name: "Red & Gold", hex: "#A3412A" }],
     sizes: ["One size"],
     stock: 12,
     description: "A six-yard handloom cotton saree with a woven contrast border, inspired by the weaving traditions of Sonargaon. Comes with an unstitched blouse piece.",
