@@ -72,4 +72,4 @@ Everything is in **`lib/products.ts`**: names, prices (in cents), colours, sizes
 
 Sample photos are free to use under the Unsplash License (images.unsplash.com) and the Pexels License (images.pexels.com):
 Priscilla Du Preez, Nicola D'Anna, Hanna Morris, Sincerely Media, Gabriel Dizzi, Brooke Cagle, kevin laminto, John Arano, CHUTTERSNAP, Guillaume Bolduc.
-Heritage collection: iKshana Productions, Reza (ratul72), Mohammad Al Jannat Rakin, Abayas Boutique, Abdulrhman Alkhnaifer, Subhra Jyoti Paul (Unsplash); Thura Min Khaung (Pexels).
+Asia collection: iKshana Productions, Reza (ratul72), Mohammad Al Jannat Rakin, Abayas Boutique, Abdulrhman Alkhnaifer, Subhra Jyoti Paul (Unsplash); Thura Min Khaung (Pexels).

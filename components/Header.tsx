@@ -14,7 +14,7 @@ const nav = [
   { href: "/shop?category=men", label: "Men" },
   { href: "/shop?category=outerwear", label: "Outerwear" },
   { href: "/shop?category=essentials", label: "Essentials" },
-  { href: "/shop?category=heritage", label: "Heritage" },
+  { href: "/shop?category=asia", label: "Asia" },
   { href: "/about", label: "Our story" },
 ];
 

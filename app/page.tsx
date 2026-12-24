@@ -8,8 +8,8 @@ import { money, site } from "@/lib/site";
 
 export default function Home() {
   const best = products.filter((p) => p.bestseller).slice(0, 4);
-  const fresh = products.filter((p) => p.isNew && p.category !== "heritage").slice(0, 4);
-  const heritage = products.filter((p) => p.category === "heritage").slice(0, 4);
+  const fresh = products.filter((p) => p.isNew && p.category !== "asia").slice(0, 4);
+  const asia = products.filter((p) => p.category === "asia").slice(0, 4);
 
   return (
     <>
@@ -82,26 +82,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Heritage */}
+      {/* Asia */}
       <section className="mt-24 bg-ink text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-tan mb-3">The Heritage Collection</p>
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-tan mb-3">The Asia Collection</p>
               <h2 className="text-3xl sm:text-5xl font-medium mb-4 leading-tight">Where we come from, made to last.</h2>
               <p className="text-white/75 text-lg leading-relaxed">Traditional dress from Myanmar, Pakistan, Bangladesh, the Arab world and India, cut with the same care as everything we make.</p>
             </div>
-            <Link href="/shop?category=heritage" className="btn btn-light shrink-0">Shop Heritage</Link>
+            <Link href="/shop?category=asia" className="btn btn-light shrink-0">Shop Asia</Link>
           </div>
           <div className="flex flex-wrap gap-2 mb-10">
             {origins.map((o) => (
-              <Link key={o.name} href={`/shop?category=heritage&origin=${o.name}`} className="rounded-full border border-white/30 px-4 py-2 text-sm hover:bg-white hover:text-ink transition-colors">
+              <Link key={o.name} href={`/shop?category=asia&origin=${o.name}`} className="rounded-full border border-white/30 px-4 py-2 text-sm hover:bg-white hover:text-ink transition-colors">
                 {o.label}
               </Link>
             ))}
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10 [&_h3]:text-white [&_p]:text-white/85 [&_.eyebrow]:text-tan">
-            {heritage.map((p) => <ProductCard key={p.id} p={p} />)}
+            {asia.map((p) => <ProductCard key={p.id} p={p} />)}
           </div>
         </div>
       </section>

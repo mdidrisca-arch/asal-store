@@ -6,7 +6,7 @@
 // (put files in /public/products and use "/products/name.jpg").
 // ─────────────────────────────────────────────────────────────
 
-export type Category = "women" | "men" | "outerwear" | "essentials" | "heritage";
+export type Category = "women" | "men" | "outerwear" | "essentials" | "asia";
 
 export type Origin = "Myanmar" | "Pakistan" | "Bangladesh" | "Arabia" | "India";
 
@@ -22,7 +22,7 @@ export type Product = {
   sizes: string[];
   stock: number; // units left; 0 = sold out
   isNew?: boolean;
-  origin?: Origin; // for the Heritage collection
+  origin?: Origin; // for the Asia collection
   bestseller?: boolean;
   description: string;
   details: string[];
@@ -38,7 +38,7 @@ export const categories: { slug: Category; name: string; blurb: string; image: s
   { slug: "men", name: "Men", blurb: "Clean basics, relaxed fits", image: u("photo-1622131527801-78b144aa7f2c") },
   { slug: "outerwear", name: "Outerwear", blurb: "Coats for Canadian seasons", image: u("photo-1604882767135-b41fac508fff") },
   { slug: "essentials", name: "Essentials", blurb: "The everyday pieces", image: u("photo-1546314065-565eec68f489") },
-  { slug: "heritage", name: "Heritage", blurb: "Traditional dress, made to last", image: u("photo-1760083545495-b297b1690672") },
+  { slug: "asia", name: "Asia", blurb: "Traditional dress from across Asia", image: u("photo-1760083545495-b297b1690672") },
 ];
 
 export const origins: { name: Origin; label: string }[] = [
@@ -190,12 +190,12 @@ export const products: Product[] = [
     description: "A hip-length car coat in a dense wool blend, with a cream shearling-look collar for colder days.",
     details: ["70% wool blend", "Regular fit", "Quilted lining", "Dry clean only"],
   },
-  // ── Heritage collection ─────────────────────────────────────
+  // ── Asia collection ─────────────────────────────────────
   {
     id: "asal-011",
     slug: "silk-htamein-set",
     name: "Silk Htamein Set",
-    category: "heritage",
+    category: "asia",
     origin: "Myanmar",
     price: 14900,
     images: [px("36619983")],
@@ -210,7 +210,7 @@ export const products: Product[] = [
     id: "asal-012",
     slug: "velvet-shalwar-kameez",
     name: "Embroidered Velvet Shalwar Kameez",
-    category: "heritage",
+    category: "asia",
     origin: "Pakistan",
     price: 16900,
     images: [u("photo-1756483510820-4b9302a27556")],
@@ -225,7 +225,7 @@ export const products: Product[] = [
     id: "asal-013",
     slug: "classic-panjabi",
     name: "Classic Cotton Panjabi",
-    category: "heritage",
+    category: "asia",
     origin: "Bangladesh",
     price: 7900,
     images: [u("photo-1785613590026-6beec884b0a3")],
@@ -240,7 +240,7 @@ export const products: Product[] = [
     id: "asal-014",
     slug: "handloom-cotton-saree",
     name: "Handloom Cotton Saree",
-    category: "heritage",
+    category: "asia",
     origin: "Bangladesh",
     price: 12900,
     images: [u("photo-1584637914254-3daed3906dfa")],
@@ -254,7 +254,7 @@ export const products: Product[] = [
     id: "asal-015",
     slug: "embroidered-beige-abaya",
     name: "Embroidered Beige Abaya",
-    category: "heritage",
+    category: "asia",
     origin: "Arabia",
     price: 15900,
     images: [u("photo-1760083545495-b297b1690672")],
@@ -270,7 +270,7 @@ export const products: Product[] = [
     id: "asal-016",
     slug: "classic-white-thobe",
     name: "Classic White Thobe",
-    category: "heritage",
+    category: "asia",
     origin: "Arabia",
     price: 9900,
     images: [u("photo-1616147147027-60d49d3582c4")],
@@ -284,7 +284,7 @@ export const products: Product[] = [
     id: "asal-017",
     slug: "peach-lehenga-floral-jacket",
     name: "Peach Lehenga with Floral Jacket",
-    category: "heritage",
+    category: "asia",
     origin: "India",
     price: 24900,
     images: [u("photo-1756483510831-34a18c266b93")],
@@ -299,7 +299,7 @@ export const products: Product[] = [
     id: "asal-018",
     slug: "red-cotton-kurta-set",
     name: "Red Cotton Kurta Set",
-    category: "heritage",
+    category: "asia",
     origin: "India",
     price: 8900,
     images: [u("photo-1759840278381-bf7d5e332050")],

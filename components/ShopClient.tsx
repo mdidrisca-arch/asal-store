@@ -69,7 +69,7 @@ export default function ShopClient() {
   }, [category, q, origin, size, color, price, sale, inStock, sort]);
 
   const originLabel = origins.find((o) => o.name === origin)?.label;
-  const title = q ? `Results for “${q}”` : originLabel ? `${originLabel} heritage` : categories.find((c) => c.slug === category)?.name ?? (sale ? "Sale" : "Shop all");
+  const title = q ? `Results for “${q}”` : originLabel ? `${originLabel} collection` : categories.find((c) => c.slug === category)?.name ?? (sale ? "Sale" : "Shop all");
   const active = [
     category && { k: "category", label: categories.find((c) => c.slug === category)?.name },
     q && { k: "q", label: `“${q}”` },
@@ -94,7 +94,7 @@ export default function ShopClient() {
         </div>
       </fieldset>
       <fieldset>
-        <legend className="font-medium mb-3">Heritage origin</legend>
+        <legend className="font-medium mb-3">Origin</legend>
         <div className="flex flex-col gap-1">
           {origins.map((o) => (
             <button key={o.name} onClick={() => set("origin", origin === o.name ? "" : o.name)} aria-pressed={origin === o.name} className={`text-left py-1.5 ${origin === o.name ? "font-semibold" : "text-muted hover:text-ink"}`}>
