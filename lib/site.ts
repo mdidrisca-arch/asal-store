@@ -1,7 +1,7 @@
 // Store-wide settings. Change these to match your business.
 export const site = {
   name: "ASAL",
-  tagline: "Made to last. Made to be yours.",
+  tagline: "Wear what's real.",
   description:
     "ASAL makes considered clothing in natural tones: everyday essentials, soft tailoring and outerwear, shipped across Canada.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",

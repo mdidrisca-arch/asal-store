@@ -41,7 +41,7 @@ export default function Header() {
           <MenuIcon />
         </button>
         <Link href="/" aria-label="ASAL home" className="shrink-0">
-          <Image src="/asal-logo.png" alt="ASAL" width={1200} height={220} unoptimized priority className="h-6 sm:h-7 w-auto" />
+          <Image src="/asal-logo-dark.png" alt="ASAL" width={1200} height={220} unoptimized priority className="h-6 sm:h-7 w-auto" />
         </Link>
         <nav aria-label="Main" className="hidden lg:flex items-center gap-7 ml-10 text-[15px]">
           {nav.map((n) => (
@@ -88,7 +88,7 @@ export default function Header() {
           <div className="absolute inset-0 bg-black/40" onClick={() => setMenu(false)} />
           <div className="absolute inset-y-0 left-0 w-[85%] max-w-sm bg-paper p-6 flex flex-col gap-6 overflow-y-auto">
             <div className="flex items-center justify-between">
-              <Image src="/asal-logo.png" alt="ASAL" width={1200} height={220} unoptimized className="h-6 w-auto" />
+              <Image src="/asal-logo-dark.png" alt="ASAL" width={1200} height={220} unoptimized className="h-6 w-auto" />
               <button aria-label="Close menu" onClick={() => setMenu(false)} className="p-2 -mr-2"><CloseIcon /></button>
             </div>
             <form onSubmit={submit} role="search" className="flex gap-2">

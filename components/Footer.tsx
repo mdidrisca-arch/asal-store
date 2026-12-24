@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 grid gap-12 lg:grid-cols-[1.3fr_2fr]">
         <div className="max-w-sm">
           <Image src="/asal-logo.png" alt="ASAL" width={1200} height={220} unoptimized className="h-7 w-auto mb-6" />
-          <p className="text-white/75 leading-relaxed mb-6">{site.tagline} Considered clothing in natural tones, from {site.location}.</p>
+          <p className="text-white/75 leading-relaxed mb-6">{site.tagline} Considered clothing in natural tones, made to last, from {site.location}.</p>
           <Newsletter dark />
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
