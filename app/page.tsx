@@ -24,7 +24,7 @@ export default function Home() {
               <p className="text-sm tracking-[0.2em] uppercase text-tan mb-5">The winter edit</p>
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.02] mb-6">Wear what&apos;s real.</h1>
               <p className="text-lg sm:text-xl text-white/85 leading-relaxed mb-9">
-                Asal means &ldquo;original.&rdquo; Honest fabrics, natural tones and pieces made to stay in your wardrobe for years.
+                No trends. No noise. Just clothes that feel like you, season after season.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/shop" className="btn btn-light">Shop the collection</Link>
