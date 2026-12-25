@@ -7,9 +7,14 @@ import { LeafIcon, LockIcon, ReturnIcon, TruckIcon } from "@/components/Icons";
 import { money, site } from "@/lib/site";
 
 export default function Home() {
-  const best = products.filter((p) => p.bestseller).slice(0, 4);
-  const fresh = products.filter((p) => p.isNew && p.category !== "asia").slice(0, 4);
-  const asia = products.filter((p) => p.category === "asia").slice(0, 4);
+  // Pick products for each home page row by slug (edit these lists to change what shows)
+  const pick = (slugs: string[]) => slugs.map((s) => products.find((p) => p.slug === s)).filter((p) => !!p);
+  const best = pick(["sky-blue-bridal-htamein", "oat-relaxed-hoodie", "embroidered-beige-open-abaya", "camel-trench-coat"]);
+  const fresh = pick(["rose-gold-sharara-suit", "wool-blend-car-coat", "gold-jacquard-panjabi", "linen-blend-blazer"]);
+  const asia = pick([
+    "blush-gold-bridal-htamein", "navy-embroidered-anarkali", "chocolate-panjabi", "chocolate-crepe-abaya",
+    "ivory-gold-taikpon-set", "magenta-silk-saree", "white-sequin-anarkali", "emerald-acheik-htamein",
+  ]);
 
   return (
     <>
