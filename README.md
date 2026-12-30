@@ -85,3 +85,11 @@ Priscilla Du Preez, Nicola D'Anna, Hanna Morris, Sincerely Media, Gabriel Dizzi,
 Asia collection: iKshana Productions, Reza (ratul72), Mohammad Al Jannat Rakin, Abayas Boutique, Abdulrhman Alkhnaifer, Subhra Jyoti Paul (Unsplash); Thura Min Khaung (Pexels).
 
 **Preview photos:** everything in `public/products/asia/` is a temporary placeholder for previewing the design. These photos belong to other brands and photographers, so replace them with your own product photos before the site goes public or takes orders.
+
+## Order emails (Resend)
+
+Customers get an email when their order is confirmed, shipped (with the courier tracking link) and delivered, and the shop owner (ADMIN_EMAILS) gets an alert for each new order.
+
+1. Sign up free at https://resend.com and create an API key.
+2. In Netlify > Site configuration > Environment variables, add `RESEND_API_KEY` with that key, then redeploy.
+3. Until you verify your own domain in Resend, emails can only go to the email you signed up to Resend with. Once you buy a domain, verify it in Resend and set `EMAIL_FROM` to e.g. `ASAL <orders@yourdomain.com>`.

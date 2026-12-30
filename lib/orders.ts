@@ -2,6 +2,7 @@
 import { randomInt } from "crypto";
 import { store } from "./db";
 import { normEmail } from "./auth";
+import { sendNewOrderAlert, sendStatusEmail } from "./email";
 
 export type OrderStatus = "pending" | "processing" | "shipped" | "delivered" | "cancelled";
 
@@ -34,6 +35,7 @@ export type Order = {
   trackingNumber?: string;
   trackingUrl?: string;
   history: { status: OrderStatus; at: string; note?: string }[];
+  emailed?: string[]; // which status emails the customer has been sent
   createdAt: string;
 };
 
@@ -71,9 +73,16 @@ export async function allOrders() {
 }
 
 export async function setStatus(o: Order, status: OrderStatus, note?: string) {
-  if (o.status !== status) o.history.push({ status, at: new Date().toISOString(), note });
+  const changed = o.status !== status;
+  if (changed) o.history.push({ status, at: new Date().toISOString(), note });
   o.status = status;
   await saveOrder(o);
+  // Email the customer (and the shop for new orders). Never blocks the order if email fails.
+  if (changed && status !== "pending") {
+    await sendStatusEmail(o, status);
+    if (status === "processing" && o.history.length <= 2) await sendNewOrderAlert(o);
+    await saveOrder(o);
+  }
   return o;
 }
 
