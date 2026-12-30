@@ -47,6 +47,8 @@ async function blobStore(name: string): Promise<Store> {
   const s = getStore({ name, consistency: "strong" });
   return {
     async get<T>(key: string) {
+      // Reading a missing key can hang on Netlify, so check it exists first.
+      if (!(await s.getMetadata(key))) return null;
       return ((await s.get(key, { type: "json" })) as T) ?? null;
     },
     async set(key, value) {
