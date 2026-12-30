@@ -13,6 +13,7 @@ const faqs: [string, React.ReactNode][] = [
   ["Can I return or exchange something?", <>Yes, within {site.returnDays} days of delivery, as long as items are unworn with tags attached. See <Link href="/shipping-returns">Shipping & returns</Link>.</>],
   ["How do I use a discount code?", "Enter your code on the secure checkout page, in the field labelled “Add promotion code.”"],
   ["How do I know which size to choose?", <>Check our <Link href="/size-guide">size guide</Link>. If you're between sizes, we suggest sizing up for a relaxed fit.</>],
+  ["How do I track my order?", <>Every order gets an order number like ASAL-7K3F9Q. Enter it with your email on the <Link href="/track">Track your order</Link> page, or sign in to <Link href="/account">your account</Link> to see all your orders.</>],
   ["Will I get an order confirmation?", "Yes. You'll get an emailed receipt right after you pay, and another email with tracking when your order ships."],
 ];
 

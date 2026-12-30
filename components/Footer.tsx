@@ -6,7 +6,7 @@ import PaymentBadges from "./PaymentBadges";
 
 const cols = [
   { title: "Shop", links: [["Shop all", "/shop"], ["Women", "/shop?category=women"], ["Men", "/shop?category=men"], ["Outerwear", "/shop?category=outerwear"], ["Asia", "/shop?category=asia"], ["Sale", "/shop?sale=1"]] },
-  { title: "Help", links: [["FAQ", "/faq"], ["Shipping & returns", "/shipping-returns"], ["Size guide", "/size-guide"], ["Contact us", "/contact"]] },
+  { title: "Help", links: [["Track your order", "/track"], ["My account", "/account"], ["FAQ", "/faq"], ["Shipping & returns", "/shipping-returns"], ["Size guide", "/size-guide"], ["Contact us", "/contact"]] },
   { title: "ASAL", links: [["Our story", "/about"], ["Privacy policy", "/privacy"], ["Terms of service", "/terms"]] },
 ];
 

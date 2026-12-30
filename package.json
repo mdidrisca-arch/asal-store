@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.1",
+    "@netlify/blobs": "^11.1.15",
     "next": "^15.5.31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

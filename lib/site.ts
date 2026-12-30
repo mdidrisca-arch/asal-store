@@ -15,6 +15,11 @@ export const site = {
   instagram: "https://instagram.com/",
   facebook: "https://facebook.com/",
   tiktok: "https://tiktok.com/",
+  // Accounts with these emails can open /admin to manage orders.
+  // Set ADMIN_EMAILS in Netlify (comma-separated) so your email stays out of the public code.
+  adminEmails: (process.env.ADMIN_EMAILS || "").split(",").map((e) => e.trim()).filter(Boolean),
+  // Preview mode: with no Stripe key, checkout creates a test order without taking payment.
+  previewMode: !process.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY.includes("xxx"),
 };
 
 export function money(cents: number) {

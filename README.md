@@ -24,6 +24,16 @@ A complete clothing store built with Next.js 15, Tailwind CSS and Stripe.
 
 **Technical:** mobile-first responsive design, SEO titles, Google product data, sitemap.xml, robots.txt, accessible keyboard and screen reader support, app icon from your logo
 
+## Orders, tracking and accounts
+
+- **Order numbers:** every order gets a number like `ASAL-7K3F9Q` the moment checkout starts. It shows on the thank-you page and on the Stripe receipt email.
+- **Tracking:** customers enter their order number and email at `/track`, or sign in and open **My account** to see every order.
+- **Accounts:** customers can create an account (`/account/register`) and sign in (`/account/login`).
+- **Admin:** open `/admin` to see orders, change their status (Confirmed, Shipped, Delivered, Cancelled) and add the carrier and tracking number. Customers see the update straight away, with a link to the carrier's tracking page.
+- **Who is admin:** set `ADMIN_EMAILS` in Netlify (Site configuration > Environment variables), e.g. `you@gmail.com`, then create an account on the site with that same email. Do this right away, before anyone else can register with it.
+- **Preview mode:** until a Stripe key is added, checkout places *test* orders with no payment, so you can try the whole flow. They are marked "Test" everywhere.
+- **Where data lives:** orders, accounts and sessions are stored in Netlify Blobs (free, built in). Passwords are stored as salted scrypt hashes, never as plain text.
+
 ## 1. Run it on your computer
 
 ```bash

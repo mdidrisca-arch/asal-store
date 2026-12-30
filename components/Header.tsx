@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "./StoreProvider";
-import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon } from "./Icons";
+import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
 import { money, site } from "@/lib/site";
 
 const nav = [
@@ -24,6 +24,14 @@ export default function Header() {
   const [search, setSearch] = useState(false);
   const [q, setQ] = useState("");
   const router = useRouter();
+  const [me, setMe] = useState<{ name: string } | null>(null);
+
+  useEffect(() => {
+    const load = () => fetch("/api/me").then((r) => r.json()).then((d) => setMe(d.user)).catch(() => {});
+    load();
+    window.addEventListener("asal-auth", load);
+    return () => window.removeEventListener("asal-auth", load);
+  }, []);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -55,6 +63,10 @@ export default function Header() {
           <button className="p-2.5" aria-label="Search" onClick={() => setSearch((s) => !s)}>
             <SearchIcon />
           </button>
+          <Link href="/account" className="p-2.5 flex items-center gap-1.5" aria-label={me ? `My account, ${me.name}` : "Sign in"}>
+            <UserIcon />
+            <span className="hidden xl:inline text-sm">{me ? me.name.split(" ")[0] : "Sign in"}</span>
+          </Link>
           <Link href="/wishlist" className="p-2.5 relative" aria-label={`Wishlist, ${wishlist.length} items`}>
             <HeartIcon />
             {ready && wishlist.length > 0 && (
@@ -102,6 +114,8 @@ export default function Header() {
                   {n.label}
                 </Link>
               ))}
+              <Link href="/account" onClick={() => setMenu(false)} className="py-3 border-b border-line">{me ? "My account" : "Sign in / Create account"}</Link>
+              <Link href="/track" onClick={() => setMenu(false)} className="py-3 border-b border-line">Track your order</Link>
               <Link href="/faq" onClick={() => setMenu(false)} className="py-3 border-b border-line">Help & FAQ</Link>
               <Link href="/contact" onClick={() => setMenu(false)} className="py-3 border-b border-line">Contact</Link>
             </nav>

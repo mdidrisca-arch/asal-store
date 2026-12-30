@@ -14,6 +14,9 @@ export const BagIcon = ({ className = "size-6" }: P) => (
 export const HeartIcon = ({ className = "size-6", filled = false }: P & { filled?: boolean }) => (
   <svg viewBox="0 0 24 24" className={className} {...base} fill={filled ? "currentColor" : "none"}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
 );
+export const UserIcon = ({ className = "size-6" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}><circle cx="12" cy="8.5" r="3.8" /><path d="M4.5 20c1.4-3.6 4.2-5.3 7.5-5.3s6.1 1.7 7.5 5.3" /></svg>
+);
 export const SearchIcon = ({ className = "size-6" }: P) => (
   <svg viewBox="0 0 24 24" className={className} {...base}><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
 );

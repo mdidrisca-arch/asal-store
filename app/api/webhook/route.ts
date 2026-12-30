@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { finalizeFromSession } from "@/lib/finalize";
 
 // Stripe calls this URL after events like a completed payment.
 // Add it in Stripe > Developers > Webhooks:  https://YOUR-SITE/api/webhook
@@ -22,19 +23,10 @@ export async function POST(req: Request) {
 
   switch (event.type) {
     case "checkout.session.completed": {
-      const s = event.data.object as Stripe.Checkout.Session;
-      // A new paid order. Stripe has already emailed the customer a receipt
-      // (turn on "Successful payments" emails in Stripe > Settings > Emails).
-      // This is the place to send the order to a fulfilment service, update
-      // stock in a database, or notify you on Slack/email.
-      console.log("New order", {
-        id: s.id,
-        amount: s.amount_total,
-        email: s.customer_details?.email,
-        name: s.customer_details?.name,
-        shipping: s.collected_information?.shipping_details?.address,
-        cart: s.metadata?.cart,
-      });
+      // A new paid order: give it its "Order confirmed" status.
+      // Stripe has already emailed the customer a receipt with the order number.
+      const order = await finalizeFromSession(event.data.object as Stripe.Checkout.Session);
+      console.log("Order paid", order?.number);
       break;
     }
     case "charge.refunded":
